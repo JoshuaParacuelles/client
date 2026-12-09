@@ -11,9 +11,9 @@ export const FORM_TYPES = {
   marriage: ["Form 3A","Form 3B","Form 3C"],
 };
 export const RECORD_TYPES = [
-  { id:"birth",    label:"Birth Request"    },
-  { id:"marriage", label:"Marriage Request" },
-  { id:"death",    label:"Death Request"    },
+  { id:"birth",    label:"Birth Request",    description:"Request a copy of a Certificate of Live Birth" },
+  { id:"marriage", label:"Marriage Request", description:"Request a copy →" },
+  { id:"death",    label:"Death Request",    description:"Request a copy →" },
 ];
 export const CODE_LENGTH = 6;
 
@@ -26,7 +26,7 @@ export const FORM_THEME = {
 };
 
 export const CARD_ICON_COLORS = {
-  birth:    { bg: "#ffffff", bgHover: "#ffffff", base: "#185fa5", hover: "#0c447c" },
+  birth:    { bg: "#eff6ff", bgHover: "#e5f1ff", base: "#185fa5", hover: "#0c447c" },
   marriage: { bg: "#fce7f3", bgHover: "#fbcfe8", base: "#be185d", hover: "#9d174d" },
   death:    { bg: "#fef3c7", bgHover: "#fde68a", base: "#b45309", hover: "#92400e" },
 };

@@ -105,20 +105,19 @@ export default function App() {
       {legalPage ? <LegalPage page={legalPage} /> : (<>
       <HistoryButton count={history.length} onClick={() => setHistoryOpen(true)} />
       {historyOpen && <HistoryDrawer items={history} loading={historyLoading} onClose={() => setHistoryOpen(false)} />}
-      <main className="landing">
-        <div className="logo-row">
-          <img src="/lcr.jpg" alt="Office of the City Civil Registrar logo" className="logo-img logo-img--lcr"
+      <header className="site-header">
+        <div className="site-header-inner">
+          <img src="/lcr.jpg" alt="Office of the City Civil Registrar logo" className="logo-img logo-img--lcr header-seal"
             onError={(e) => { e.currentTarget.style.display = "none"; }} />
-          <span className="logo-divider" />
-          <img src="/scc.png" alt="City of San Carlos seal" className="logo-img"
-            onError={(e) => { e.currentTarget.style.display = "none"; }} />
-        </div>
-        <div style={{ textAlign: "center", marginBottom: "36px" }}>
           <h1 className="office-name">
             Local Civil Registrar
             <span className="office-loc">San Carlos City, Negros Occidental</span>
           </h1>
+          <img src="/scc.png" alt="City of San Carlos seal" className="logo-img header-seal"
+            onError={(e) => { e.currentTarget.style.display = "none"; }} />
         </div>
+      </header>
+      <main className="landing">
         <h2 className="select-prompt">Select record type to request</h2>
         <div className="cards-row">
           {RECORD_TYPES.map((t) => (
@@ -132,12 +131,21 @@ export default function App() {
               <div className="card-icon"><CardIcon id={t.id} /></div>
               <div className="card-text">
                 <div className="card-title">{t.label}</div>
-                <div className="card-arrow">Request a copy →</div>
+                <div className="card-description">{t.description}</div>
               </div>
+              <svg className="card-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </button>
           ))}
         </div>
-        <button type="button" className="track-link" onClick={() => openTrack("")}>Already submitted? Track my request →</button>
+        <button type="button" className="track-link" onClick={() => openTrack("")}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8" />
+            <path d="m16 16 4.5 4.5M10.8 7.5v3.7l2.4 1.5" />
+          </svg>
+          <span>Already submitted? Track my request <span aria-hidden="true">→</span></span>
+        </button>
         {active && <Modal type={active} onClose={closeModal} trackPrefill={trackPrefill} />}
       </main>
       <SiteFooter />

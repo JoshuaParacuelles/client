@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    host: true, // mo-bind sa LAN IP, dili lang localhost
+    host: true, 
     port: 5173,
     proxy: {
       "/api": {

@@ -19,9 +19,9 @@ export function HistoryButton({ count, onClick }) {
       type="button"
       onClick={onClick}
       aria-label={`Recent requests (${count})`}
-      className="fixed z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#dde6f2] bg-white text-[#185fa5] shadow-sm transition
-                 right-[max(0.75rem,env(safe-area-inset-right))] top-[max(0.75rem,env(safe-area-inset-top))]
-                 sm:right-[max(1rem,env(safe-area-inset-right))] sm:top-[max(1rem,env(safe-area-inset-top))]
+      className="history-button fixed z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#dde6f2] bg-white text-[#185fa5] shadow-sm transition
+                 right-[max(0.75rem,env(safe-area-inset-right))]
+                 sm:right-[max(1rem,env(safe-area-inset-right))]
                  hover:border-[#185fa5] hover:bg-[#eef3fb]
                  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#185fa5] focus-visible:ring-offset-2"
     >
@@ -30,7 +30,7 @@ export function HistoryButton({ count, onClick }) {
         <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
       </svg>
       {count > 0 && (
-        <span className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#185fa5] px-1 text-[0.65rem] font-semibold leading-none text-white">
+        <span className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#d97706] px-1 text-[0.65rem] font-semibold leading-none text-white">
           {count}
         </span>
       )}
