@@ -50,7 +50,8 @@ main.landing ~ .site-footer p{margin:0;}
 
 /* Reference-style landing header and responsive record cards */
 .site-header{
-  position:relative;
+  position:sticky;
+  top:0;
   z-index:21;
   flex:none;
   width:100%;
@@ -94,7 +95,7 @@ main.landing ~ .site-footer p{margin:0;}
   flex:1 0 auto;
   min-height:0;
   justify-content:flex-start;
-  padding:clamp(76px, 16vh, 132px) 20px 120px;
+  padding:clamp(56px, 13vh, 108px) 20px 120px;
   background:#f7f9fc;
 }
 .landing .select-prompt{
@@ -106,12 +107,7 @@ main.landing ~ .site-footer p{margin:0;}
   letter-spacing:0.06em;
 }
 .landing .select-prompt::after{
-  display:block;
-  width:62px;
-  height:2px;
-  margin:12px auto 0;
-  background:#dce2e9;
-  content:"";
+  display:none;
 }
 .cards-row{
   display:grid;
@@ -221,10 +217,9 @@ main.landing ~ .site-footer p{display:none;}
   }
   .site-header .office-loc{font-size:0.58em;}
   .landing{
-    padding:clamp(148px, 18vh, 184px) 18px 150px;
+    padding:clamp(124px, 15vh, 160px) 18px 150px;
   }
   .landing .select-prompt{margin-bottom:34px;font-size:0.84rem;}
-  .landing .select-prompt::after{margin-top:12px;}
   .cards-row{
     grid-template-columns:minmax(0, 1fr);
     gap:16px;
