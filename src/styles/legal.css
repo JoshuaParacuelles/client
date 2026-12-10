@@ -88,7 +88,7 @@ main.landing ~ .site-footer p{margin:0;}
 .site-header .office-name{
   margin:0;
   color:#fff;
-  font-size:clamp(1.35rem, 2.4vw, 1.75rem);
+  font-size:clamp(1.75rem, 2.8vw, 2.15rem);
   line-height:1.2;
   white-space:nowrap;
 }
@@ -96,7 +96,7 @@ main.landing ~ .site-footer p{margin:0;}
   margin-top:4px;
   color:#c6d9f5;
   font-family:'DM Sans',system-ui,sans-serif;
-  font-size:0.64em;
+  font-size:0.72em;
   font-weight:500;
   letter-spacing:0;
 }
@@ -222,9 +222,10 @@ main.landing ~ .site-footer p{display:none;}
     max-width:58px;
   }
   .site-header .office-name{
-    font-size:clamp(1.05rem, 4vw, 1.35rem);
+    font-size:clamp(1.2rem, 4.5vw, 1.5rem);
+    white-space:normal;
   }
-  .site-header .office-loc{font-size:0.58em;}
+  .site-header .office-loc{font-size:0.68em;}
   .landing{
     padding:clamp(124px, 15vh, 160px) 18px 150px;
   }
@@ -266,8 +267,8 @@ main.landing ~ .site-footer p{display:none;}
 @media(max-width:400px){
   .site-header-inner{width:calc(100% - 24px);}
   .site-header .header-seal{width:48px;height:48px;max-width:48px;}
-  .site-header .office-name{font-size:1rem;}
-  .site-header .office-loc{font-size:0.56em;}
+  .site-header .office-name{font-size:1.12rem;}
+  .site-header .office-loc{font-size:0.62em;}
   .type-card{grid-template-columns:50px minmax(0, 1fr) 16px;gap:14px;padding:16px;}
   .card-icon{width:50px;height:50px;}
   .card-title{font-size:1rem;}
