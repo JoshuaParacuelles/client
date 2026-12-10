@@ -141,7 +141,7 @@ export function useHashRoute() {
   return route;
 }
 
-export function LegalPage({ page }) {
+export function LegalPage({ page, onReportIssue }) {
   const data = PAGES[page];
   const h1 = useRef(null);
   useEffect(() => {
@@ -173,18 +173,21 @@ export function LegalPage({ page }) {
           </section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter onReportIssue={onReportIssue} />
     </div>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ onReportIssue }) {
   return (
     <footer className="site-footer">
       <nav aria-label="Legal and policies">
         <a href="#/privacy">Privacy Policy</a>
         <a href="#/terms">Terms and Conditions</a>
         <a href="#/cookies">Cookie &amp; Device Storage Policy</a>
+        <button type="button" className="site-footer-report" onClick={(event) => onReportIssue?.(event.currentTarget)}>
+          Report an Issue
+        </button>
       </nav>
     </footer>
   );

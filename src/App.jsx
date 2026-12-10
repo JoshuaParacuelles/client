@@ -87,6 +87,8 @@ export default function App() {
   const [active, setActive] = useState(null);
   const [trackPrefill, setTrackPrefill] = useState("");
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const feedbackOpenerRef = useRef(null);
   const { items: history, loading: historyLoading } = useSubmissionHistory();
   const route = useHashRoute();
   const legalPage = LEGAL_ROUTES.includes(route) ? route : null;
@@ -97,12 +99,21 @@ export default function App() {
     setActive("track");
   };
   const closeModal = () => { setActive(null); setTrackPrefill(""); };
+  const openFeedback = (opener) => {
+    feedbackOpenerRef.current = opener;
+    setFeedbackOpen(true);
+  };
 
   return (
     <>
 <ToastContainer />
-      {!import.meta.env.PROD && <BugReportWidget />}
-      {legalPage ? <LegalPage page={legalPage} /> : (<>
+      <BugReportWidget
+        open={feedbackOpen}
+        onOpenChange={setFeedbackOpen}
+        returnFocusRef={feedbackOpenerRef}
+        showTrigger={import.meta.env.DEV}
+      />
+      {legalPage ? <LegalPage page={legalPage} onReportIssue={openFeedback} /> : (<>
       {historyOpen && <HistoryDrawer items={history} loading={historyLoading} onClose={() => setHistoryOpen(false)} />}
       <header className="site-header">
         <div className="site-header-inner">
@@ -150,7 +161,7 @@ export default function App() {
         </button>
         {active && <Modal type={active} onClose={closeModal} trackPrefill={trackPrefill} />}
       </main>
-      <SiteFooter />
+      <SiteFooter onReportIssue={openFeedback} />
       </>)}
     </>
   );

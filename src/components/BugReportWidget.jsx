@@ -10,8 +10,19 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const ACCEPTED_TYPES = ["image/png", "image/jpeg", "image/webp"];
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export default function BugReportWidget() {
-  const [open, setOpen] = useState(false);
+export default function BugReportWidget({
+  open: controlledOpen,
+  onOpenChange,
+  returnFocusRef,
+  showTrigger = true,
+}) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isControlled = typeof controlledOpen === "boolean";
+  const open = isControlled ? controlledOpen : internalOpen;
+  const setOpen = (nextOpen) => {
+    if (!isControlled) setInternalOpen(nextOpen);
+    onOpenChange?.(nextOpen);
+  };
   const [issueType, setIssueType] = useState(ISSUE_TYPES[0]);
   const [otherIssueType, setOtherIssueType] = useState("");
   const [description, setDescription] = useState("");
@@ -35,6 +46,7 @@ export default function BugReportWidget() {
   useEffect(() => {
     if (!open) return undefined;
     const oldOverflow = document.body.style.overflow;
+    const focusReturnTarget = returnFocusRef?.current || openerRef.current;
     const focusables = () => Array.from(modalRef.current?.querySelectorAll(FOCUSABLE) || [])
       .filter((element) => element.getClientRects().length > 0);
     modalRef.current?.focus();
@@ -68,9 +80,9 @@ export default function BugReportWidget() {
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = oldOverflow;
-      openerRef.current?.focus?.();
+      focusReturnTarget?.focus?.();
     };
-  }, [open]);
+  }, [open, returnFocusRef]);
 
   function reset() {
     setIssueType(ISSUE_TYPES[0]);
@@ -196,20 +208,22 @@ export default function BugReportWidget() {
 
   return (
     <div className="feedback-widget" data-feedback-widget>
-      <button
-        type="button"
-        className={`feedback-fab${open ? " feedback-fab-hidden" : ""}`}
-        aria-hidden={open}
-        tabIndex={open ? -1 : 0}
-        onClick={(event) => {
-          openerRef.current = event.currentTarget;
-          setOpen(true);
-        }}
-        aria-label="Report a bug or send feedback"
-      >
-        <span className="feedback-tooltip" aria-hidden="true">Report a Bug/Feedback</span>
-        <BugIcon />
-      </button>
+      {showTrigger && (
+        <button
+          type="button"
+          className={`feedback-fab${open ? " feedback-fab-hidden" : ""}`}
+          aria-hidden={open}
+          tabIndex={open ? -1 : 0}
+          onClick={(event) => {
+            openerRef.current = event.currentTarget;
+            setOpen(true);
+          }}
+          aria-label="Report a bug or send feedback"
+        >
+          <span className="feedback-tooltip" aria-hidden="true">Report a Bug/Feedback</span>
+          <BugIcon />
+        </button>
+      )}
 
       {open && (
         <div

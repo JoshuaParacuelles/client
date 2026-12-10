@@ -28,8 +28,17 @@ body{display:block;min-height:100vh;min-height:100dvh;}
 mark.ph{background:#fff1b8;color:#5c4400;padding:0 3px;border-radius:3px;}
 .site-footer{margin-top:auto;border-top:1px solid #dde6f2;background:#fff;text-align:center;
   padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));font-size:0.78rem;color:#3f5b7d;}
-.site-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-bottom:8px;}
+.site-footer nav{display:flex;flex-wrap:nowrap;justify-content:center;gap:6px 20px;margin-bottom:8px;}
 .site-footer a{color:#185fa5;text-decoration:underline;padding:6px 2px;}
+.site-footer-report{
+  border:0;
+  padding:6px 2px;
+  background:none;
+  color:#185fa5;
+  font:inherit;
+  text-decoration:underline;
+  cursor:pointer;
+}
 .legal-wrap .site-footer{
   position:sticky;
   bottom:0;
@@ -56,6 +65,7 @@ main.landing ~ .site-footer nav{gap:0 16px;margin-bottom:2px;}
 main.landing ~ .site-footer a{padding:2px 0;}
 main.landing ~ .site-footer p{margin:0;}
 @media(max-width:640px){.legal-card{padding:20px 18px;width:calc(100% - 24px);}}
+@media(max-width:700px){.site-footer nav{flex-wrap:wrap;}}
 
 /* Reference-style landing header and responsive record cards */
 .site-header{
@@ -226,7 +236,8 @@ main.landing ~ .site-footer{
   font-size:0.78rem;
 }
 main.landing ~ .site-footer nav{gap:0 22px;margin-bottom:0;}
-main.landing ~ .site-footer a{padding:4px 0;color:#253b5b;}
+main.landing ~ .site-footer a,
+main.landing ~ .site-footer .site-footer-report{padding:4px 0;color:#253b5b;}
 main.landing ~ .site-footer p{display:none;}
 
 @media(max-width:700px){
