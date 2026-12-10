@@ -123,6 +123,9 @@ main.landing ~ .site-footer p{margin:0;}
   background:#f7f9fc;
 }
 .landing-utility{
+  position:sticky;
+  top:136px;
+  z-index:22;
   display:flex;
   justify-content:flex-end;
   width:min(100%, 1130px);
@@ -258,7 +261,7 @@ main.landing ~ .site-footer p{display:none;}
   .landing{
     padding:28px 18px 150px;
   }
-  .landing-utility{max-width:560px;margin-bottom:24px;}
+  .landing-utility{top:132px;max-width:560px;margin-bottom:24px;}
   .landing .select-prompt{margin-bottom:24px;font-size:0.84rem;}
   .cards-row{
     grid-template-columns:minmax(0, 1fr);
