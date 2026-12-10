@@ -101,9 +101,8 @@ export default function App() {
   return (
     <>
 <ToastContainer />
-      <BugReportWidget />
+      {!import.meta.env.PROD && <BugReportWidget />}
       {legalPage ? <LegalPage page={legalPage} /> : (<>
-      <HistoryButton count={history.length} onClick={() => setHistoryOpen(true)} />
       {historyOpen && <HistoryDrawer items={history} loading={historyLoading} onClose={() => setHistoryOpen(false)} />}
       <header className="site-header">
         <div className="site-header-inner">
@@ -118,6 +117,9 @@ export default function App() {
         </div>
       </header>
       <main className="landing">
+        <div className="landing-utility">
+          <HistoryButton count={history.length} onClick={() => setHistoryOpen(true)} />
+        </div>
         <h2 className="select-prompt">Select record type to request</h2>
         <div className="cards-row">
           {RECORD_TYPES.map((t) => (

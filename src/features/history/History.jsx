@@ -19,9 +19,7 @@ export function HistoryButton({ count, onClick }) {
       type="button"
       onClick={onClick}
       aria-label={`Recent requests (${count})`}
-      className="history-button fixed z-40 inline-flex items-center justify-center gap-2 rounded-full border border-[#dde6f2] bg-white text-[#185fa5] shadow-sm transition
-                 right-[max(0.75rem,env(safe-area-inset-right))]
-                 sm:right-[max(1rem,env(safe-area-inset-right))]
+      className="history-button relative z-40 inline-flex items-center justify-center gap-2 rounded-full border border-[#dde6f2] bg-white text-[#185fa5] shadow-sm transition
                  hover:border-[#185fa5] hover:bg-[#eef3fb]
                  focus:outline-none focus-visible:ring-2 focus-visible:ring-[#185fa5] focus-visible:ring-offset-2"
     >

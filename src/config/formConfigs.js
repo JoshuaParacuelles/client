@@ -12,8 +12,8 @@ export const FORM_TYPES = {
 };
 export const RECORD_TYPES = [
   { id:"birth",    label:"Birth Request",    description:"Request a copy of a Certificate of Live Birth" },
-  { id:"marriage", label:"Marriage Request", description:"Request a copy →" },
-  { id:"death",    label:"Death Request",    description:"Request a copy →" },
+  { id:"marriage", label:"Marriage Request", description:"Request a copy of a Marriage Certificate" },
+  { id:"death",    label:"Death Request",    description:"Request a copy of a Death Certificate" },
 ];
 export const CODE_LENGTH = 6;
 
