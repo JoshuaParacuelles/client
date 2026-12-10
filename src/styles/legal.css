@@ -197,11 +197,18 @@ main.landing ~ .site-footer p{margin:0;}
 }
 .history-button{
   top:136px;
-  width:54px;
-  height:54px;
+  min-width:116px;
+  height:58px;
+  padding:0 16px;
   border-color:#cddced;
   background:#f2f8ff;
   box-shadow:0 3px 8px rgba(15,31,61,0.12);
+}
+.history-button-label{
+  font-family:'DM Sans',system-ui,sans-serif;
+  font-size:1rem;
+  font-weight:700;
+  line-height:1;
 }
 main.landing ~ .site-footer{
   padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));
