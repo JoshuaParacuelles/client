@@ -30,6 +30,15 @@ mark.ph{background:#fff1b8;color:#5c4400;padding:0 3px;border-radius:3px;}
   padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));font-size:0.78rem;color:#3f5b7d;}
 .site-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-bottom:8px;}
 .site-footer a{color:#185fa5;text-decoration:underline;padding:6px 2px;}
+.legal-wrap .site-footer{
+  position:sticky;
+  bottom:0;
+  z-index:20;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -2px 8px rgba(15,31,61,0.05);
+}
+.legal-wrap .site-footer nav{margin-bottom:4px;}
+.legal-wrap .site-footer p{margin:0;}
 /* Home page: content centered on screen, slim footer pinned to the bottom */
 body,#root{background:#f6f8fc;}
 #root{min-height:100vh;min-height:100dvh;}

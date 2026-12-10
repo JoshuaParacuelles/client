@@ -173,12 +173,12 @@ export function LegalPage({ page }) {
           </section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter hideOrganization={page === "terms" || page === "cookies"} />
     </div>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ hideOrganization = false }) {
   return (
     <footer className="site-footer">
       <nav aria-label="Legal and policies">
@@ -186,7 +186,7 @@ export function SiteFooter() {
         <a href="#/terms">Terms and Conditions</a>
         <a href="#/cookies">Cookie &amp; Device Storage Policy</a>
       </nav>
-      <p>{ORG.name}, {ORG.place}</p>
+      {!hideOrganization && <p>{ORG.name}, {ORG.place}</p>}
     </footer>
   );
 }
